@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="pics/icon.png" width="96" alt="sniplite mod icon">
+<img src="pics/icon-mod.png" width="96" alt="sniplite mod icon">
 
 # sniplite mod
 
 **A lightweight, fast pure C++20 Windows tool for screenshots and pinning**
 
-[![English](https://img.shields.io/badge/English-0ea5a4?style=flat-square)](README.md) [![简体中文](https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-eaeef2?style=flat-square)](docs/README.zh-CN.md)
+[![English](https://img.shields.io/badge/English-9a5528?style=flat-square)](README.md) [![简体中文](https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-eaeef2?style=flat-square)](docs/README.zh-CN.md)
 
-[![C++20](https://img.shields.io/badge/C%2B%2B-20-0ea5a4?style=flat-square)](#build) [![Compiler](https://img.shields.io/badge/compiler-MSVC%202022-2563eb?style=flat-square)](#build) [![System](https://img.shields.io/badge/system-Windows%2010%20%2F%2011%20x64-2563eb?style=flat-square)](#build) [![License](https://img.shields.io/badge/license-MIT-3b82f6?style=flat-square)](LICENSE)
+[![C++20](https://img.shields.io/badge/C%2B%2B-20-9a5528?style=flat-square)](#build) [![Compiler](https://img.shields.io/badge/compiler-MSVC%202022-7c4321?style=flat-square)](#build) [![System](https://img.shields.io/badge/system-Windows%2010%20%2F%2011%20x64-63341a?style=flat-square)](#build) [![License](https://img.shields.io/badge/license-MIT-4a2612?style=flat-square)](LICENSE)
 
 [What's Different in This Mod](#whats-different-in-this-mod) | [Default Shortcuts](#default-shortcuts) | [Build (MSVC)](#build) | [Changelog](changelog.md)
 

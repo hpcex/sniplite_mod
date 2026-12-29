@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="../pics/icon.png" width="96" alt="sniplite mod 图标">
+<img src="../pics/icon-mod.png" width="96" alt="sniplite mod 图标">
 
 # sniplite mod
 
 **纯 C++20 编写的轻量快速 Windows 截图贴图工具**
 
-[![English](https://img.shields.io/badge/English-eaeef2?style=flat-square)](../README.md) [![简体中文](https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-0ea5a4?style=flat-square)](README.zh-CN.md)
+[![English](https://img.shields.io/badge/English-eaeef2?style=flat-square)](../README.md) [![简体中文](https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-9a5528?style=flat-square)](README.zh-CN.md)
 
-[![C++20](https://img.shields.io/badge/C%2B%2B-20-0ea5a4?style=flat-square)](#编译) [![编译器](https://img.shields.io/badge/%E7%BC%96%E8%AF%91%E5%99%A8-MSVC%202022-2563eb?style=flat-square)](#编译) [![系统](https://img.shields.io/badge/%E7%B3%BB%E7%BB%9F-Windows%2010%20%2F%2011%20x64-2563eb?style=flat-square)](#编译) [![许可证](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-3b82f6?style=flat-square)](../LICENSE)
+[![C++20](https://img.shields.io/badge/C%2B%2B-20-9a5528?style=flat-square)](#编译) [![编译器](https://img.shields.io/badge/%E7%BC%96%E8%AF%91%E5%99%A8-MSVC%202022-7c4321?style=flat-square)](#编译) [![系统](https://img.shields.io/badge/%E7%B3%BB%E7%BB%9F-Windows%2010%20%2F%2011%20x64-63341a?style=flat-square)](#编译) [![许可证](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-4a2612?style=flat-square)](../LICENSE)
 
 [本版特性](#本版改造亮点) | [默认快捷键](#默认快捷键) | [贴图历史](#贴图历史) | [MSVC 编译](#编译) | [更新日志](../chagelog_cn.md)
 
