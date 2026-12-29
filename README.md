@@ -1,110 +1,112 @@
 <div align="center">
 
-<img src="pics/icon-mod.png" width="96" alt="sniplite mod icon">
+<img src="pics/icon-brown.png" width="96" alt="sniplite mod 图标">
 
 # sniplite mod
 
-**A lightweight, fast pure C++20 Windows tool for screenshots and pinning**
+**纯 C++20 编写的轻量快速 Windows 截图贴图工具**
 
-[![English](https://img.shields.io/badge/English-9a5528?style=flat-square)](README.md) [![简体中文](https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-eaeef2?style=flat-square)](docs/README.zh-CN.md)
+[![简体中文](https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-9a5528?style=flat-square)](README.md) [![English](https://img.shields.io/badge/English-eaeef2?style=flat-square)](docs/README.en.md)
 
-[![C++20](https://img.shields.io/badge/C%2B%2B-20-9a5528?style=flat-square)](#build) [![Compiler](https://img.shields.io/badge/compiler-MSVC%202022-7c4321?style=flat-square)](#build) [![System](https://img.shields.io/badge/system-Windows%2010%20%2F%2011%20x64-63341a?style=flat-square)](#build) [![License](https://img.shields.io/badge/license-MIT-4a2612?style=flat-square)](LICENSE)
+[![C++20](https://img.shields.io/badge/C%2B%2B-20-9a5528?style=flat-square)](#编译) [![编译器](https://img.shields.io/badge/%E7%BC%96%E8%AF%91%E5%99%A8-MSVC%202022-7c4321?style=flat-square)](#编译) [![系统](https://img.shields.io/badge/%E7%B3%BB%E7%BB%9F-Windows%2010%20%2F%2011%20x64-63341a?style=flat-square)](#编译) [![许可证](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-4a2612?style=flat-square)](LICENSE)
 
-[What's Different in This Mod](#whats-different-in-this-mod) | [Default Shortcuts](#default-shortcuts) | [Build (MSVC)](#build) | [Changelog](changelog.md)
+[本版特性](#本版改造亮点) | [默认快捷键](#默认快捷键) | [贴图历史](#贴图历史) | [MSVC 编译](#编译) | [更新日志](chagelog_cn.md)
 
-<img src="pics/demo-edit.png" alt="Select an area and draw circles, arrows, text and numbers right on it" width="66%">
+<img src="pics/zh/demo-edit.png" alt="框选一块区域，直接在上面画圈、箭头、文字和序号" width="66%">
 <br>
-<img src="pics/demo-select.png" alt="Before a capture, the window or control under the mouse is found for you. The magnifier shows pixels and colors" width="32.5%"> <img src="pics/demo-pin.png" alt="Pin a screenshot or text on top of the screen. The wheel zooms" width="32.5%">
+<img src="pics/zh/demo-select.png" alt="截图前自动识别鼠标下的窗口和控件，放大镜能看清像素和颜色" width="32.5%"> <img src="pics/zh/demo-pin.png" alt="把截图或文字钉在屏幕最上层，滚轮缩放" width="32.5%">
 <br>
-<img src="pics/demo-ocr.png" alt="Read the text of what you select. A table keeps its columns" width="66%">
+<img src="pics/zh/demo-ocr.png" alt="识别选区里的文字，表格保持分列" width="66%">
 <br>
-<img src="pics/demo-long.png" alt="Scroll a page and it is stitched into one long screenshot" width="66%">
+<img src="pics/zh/demo-long.png" alt="滚动页面，自动拼成一张长截图" width="66%">
 
 </div>
 
-## What's Different in This Mod
+## 本版改造亮点
 
-This fork ports `sniplite` 2.0 (Windows edition) to **100% pure C++20** built with **MSVC + CMake + Ninja**, with several workflow improvements:
+本仓库将 `sniplite` 2.0 Windows 版完整重构为 **100% 纯 C++20**（MSVC 2022 + CMake + Ninja），并针对日常截图贴片体验做了多项优化：
 
-- **Pure C++20 & MSVC Build** — The entire core and Win32/DXGI/DirectComposition/WGC/Media Foundation backend are pure C++20 (`src/cpp/` + `src/platform/windows/`), using runtime-dispatched AVX2/SSE2 intrinsics and static CRT (`/MT`) for a single zero-dependency `sniplite.exe`. No Zig or MinGW required.
-- **Double-Click Selection to Pin** — After capturing a region, double-click the left mouse button anywhere on the captured image (outside text/number annotations) to immediately extract it as a floating, draggable, always-on-top pin window.
-- **Larger Compact Toolbar Icons** — Enlarged toolbar icons (`24` DIP icons inside compact `32` DIP buttons with tightened padding) for clearer visibility and easier clicking, with the screen-recording button moved right before Save.
-- **Distinct Identity** — Custom app icon and `sniplite 2.0 mod` label in Preferences > About to clearly distinguish it from upstream builds.
+- **纯 C++20 & MSVC 静态编译**：共享核心（`src/cpp/`）与 Win32 / DXGI / DirectComposition / WGC / Media Foundation 平台层（`src/platform/windows/`）全部为纯 C++20，使用运行时 AVX2/SSE2 内联指令集与静态 CRT（`/MT`），生成无外部依赖的单个 `sniplite.exe`，不再依赖 Zig 或 MinGW。
+- **截图选区双击左键提取贴片**：框选截图后，在所截区域上直接双击鼠标左键即可立即提取为置顶悬浮贴片，按住左键可自由拖动到屏幕任意位置（保留双击文字编辑、双击序号改数及画笔连画）。
+- **工具栏大图标紧凑布局**：将工具栏与属性栏图标放大至 `24` DIP（按钮 `32` DIP、紧凑留白），清晰易点；并将低频的录屏按钮移至保存按钮前方。
+- **独立视觉标识**：更换全新棕色渐变应用图标，并在“首选项 → 关于”中标示 `sniplite 2.0 mod`，便于与原版区分。
 
-## Features
+## 特色功能
 
-- **Fast** — Native DXGI / DirectComposition / WGC capture and runtime AVX2/SSE2 pixel pipelines.
-- **Zero Dependencies** — Single static-CRT Windows x64 executable (`dist/sniplite.exe`).
-- **Capture** — Select a region, window, or UI control; capture across displays or stitch scrolling long screenshots; full HDR (scRGB / PQ RGB16 PNG) support.
-- **Annotate** — 12 editable annotation tools (rectangle, ellipse, star, line, arrow, pen, highlighter, mosaic, text, numbered callouts, spotlight, magnifier) with full undo/redo.
-- **Pin** — Double-click selection (or `Ctrl+T` / `F3`) to pin screenshots or clipboard text on top; drag anywhere, scroll to zoom, `Ctrl+Wheel` for opacity, `Space` to edit, double-click or `Esc` to close.
-- **Pick Colors** — Click any pixel to copy its HEX or RGB value (`Tab` toggles format).
-- **OCR** — Offline PP-OCR / Windows OCR / online OCR with automatic table column preservation.
-- **Record** — Record any region to MP4 (H.264 / 10-bit HEVC HDR), GIF, or WMV with optional system/microphone audio.
-- **MCP & CLI** — Built-in 15-tool MCP server and CLI automation.
-- **8 Languages** — English, Simplified/Traditional Chinese, Japanese, Korean, French, German, and Spanish.
+- **快**　原生 DXGI / DirectComposition / WGC 硬件捕获 + AVX2/SSE2 像素加速。
+- **轻**　单文件 `dist/sniplite.exe` 无需额外运行库。
+- **截图**　框选区域或自动识别窗口和控件，支持跨屏、HDR（scRGB / PQ 16-bit PNG）和滚动长截图。
+- **标注**　12 种可二次编辑的标注工具（矩形、椭圆、星形、直线、箭头、画笔、荧光笔、马赛克、文字、序号、聚光灯、放大镜），支持完整撤销/重做。
+- **贴图**　双击选区（或 `Ctrl+T` / `F3`）把图片或文字钉在屏幕最上层，左键拖动、滚轮缩放、`Ctrl+滚轮` 调透明度、空格再次编辑、双击或 `Esc` 关闭。
+- **取色**　单击屏幕任意一点，复制 HEX 或 RGB 色值（`Tab` 切换）。
+- **文字识别**　支持离线 PP-OCR、Windows 系统 OCR 及在线 OCR，自动保持表格分列。
+- **录屏**　框选区域录成 MP4（H.264 / 10-bit HEVC HDR）、GIF 或 WMV，支持系统音与麦克风录音。
+- **MCP 与命令行**　内置 15 个 MCP 工具与完整命令行自动化接口。
+- **多语言**　内置 8 种语言，默认跟随系统。
 
 > [!IMPORTANT]
-> Based on [sniplite](https://github.com/MrTangLuyao/sniplite) (inspired by Snipaste). Thanks to the original authors and contributors.
+> 本项目基于 [sniplite](https://github.com/MrTangLuyao/sniplite)（交互灵感源自 Snipaste）二次开发，向原作者与贡献者致敬。
 
-## Default Shortcuts
+## 默认快捷键
 
-| Action | Shortcut |
+| 操作 | 快捷键 |
 | --- | --- |
-| Start a capture | `F1` |
-| Save the display under the pointer | `Shift+F1` |
-| Pin an image or text from the clipboard | `F3` |
-| Hide or show all pins | `Shift+F3` |
-| Select an area for OCR | `F4` |
-| Recognize text and copy it | `Shift+F4` |
-| Select a recording area or stop recording (global) | `Ctrl+Shift+R` |
-| Pin the captured selection (floating draggable patch) | `Double-click` or `Ctrl+T` |
-| Copy the selection | `Enter` or `Ctrl+C` |
-| Save the selection | `Ctrl+S` |
-| Start a scrolling capture | `Ctrl+L` |
-| Record the selection | `Ctrl+Shift+R` |
-| Edit a pinned image | `Space` |
-| Cancel / Close pin | `Esc` (or double-click pin) |
+| 截图 | `F1` |
+| 保存鼠标所在屏幕 | `Shift+F1` |
+| 贴出剪贴板图片或文字 | `F3` |
+| 隐藏或显示所有贴图 | `Shift+F3` |
+| 框选识字 | `F4` |
+| 识字后直接复制 | `Shift+F4` |
+| 选择录屏区域，录制中再按停止 | `Ctrl+Shift+R` |
+| 将选区提取为悬浮贴片（可拖动） | `双击左键` 或 `Ctrl+T` |
+| 复制选区 | `Enter` 或 `Ctrl+C` |
+| 保存选区 | `Ctrl+S` |
+| 开始滚动截图 | `Ctrl+L` |
+| 录制当前选区 | `Ctrl+Shift+R` |
+| 编辑贴图 | `空格` |
+| 取消 / 关闭贴图 | `Esc`（或双击贴图） |
 
-Open **Preferences > Hotkeys** from the Windows system tray to customize shortcuts.
+从 Windows 托盘打开“首选项 > 快捷键”即可修改。
 
-<img src="pics/ui/en.png" alt="sniplite preferences" width="66%">
+<img src="pics/ui/zh-CN.png" alt="sniplite 首选项" width="66%">
 
-## History
+## 贴图历史
 
-At the start of a capture, press `R` to restore the last selection or `PgUp` to open history.
+截图时按 `R` 恢复上次选区，按 `PgUp` 打开历史。
 
-Hover over a pin and use `PgUp` / `PgDn` (or `Alt+↑` / `Alt+↓`) to browse history, then press `Esc` to return to the original.
+鼠标移到贴图上，用 `PgUp` 和 `PgDn`（或 `Alt+↑` / `Alt+↓`）翻页，按 `Esc` 回到原图。
 
-## Command Line and MCP
+## 命令行与 MCP
 
-| Command | Action |
+| 命令 | 作用 |
 | --- | --- |
-| `sniplite status` | Show resident instance status and active hotkeys |
-| `sniplite capture` | Start a capture |
-| `sniplite pin` | Pin the clipboard contents |
-| `sniplite pick` | Open the color picker |
-| `sniplite ocr` | Select an area for OCR |
-| `sniplite record select` | Select a recording area |
-| `sniplite mcp config` | Print the MCP configuration |
-| `sniplite capture --full --out shot.png` | Save a full-screen capture |
-| `sniplite capture --rect 0,0,800,600 --pin` | Capture and pin a region |
+| `sniplite status` | 查看后台实例状态与当前快捷键 |
+| `sniplite capture` | 开始截图 |
+| `sniplite pin` | 贴出剪贴板里的图片或文字 |
+| `sniplite pick` | 打开取色器 |
+| `sniplite ocr` | 框选识别文字 |
+| `sniplite record select` | 选择录屏区域 |
+| `sniplite mcp config` | 输出 MCP 配置 |
+| `sniplite capture --full --out shot.png` | 全屏截图并保存 |
+| `sniplite capture --rect 0,0,800,600 --pin` | 截取指定区域并贴图 |
 
-Run `sniplite help` for all commands or see the [automation guide](docs/automation.md).
+用 `sniplite help` 查看全部命令，更多示例见[自动化指南](docs/automation.md)。
 
-## Build
+## 编译
 
-Requires **Windows 10/11 (x64)** with **Visual Studio 2022 Build Tools** (MSVC C++20, CMake, Ninja, Windows 10/11 SDK).
+环境要求：**Windows 10/11 (x64)** + **Visual Studio 2022 Build Tools**（MSVC C++20、CMake、Ninja、Windows 10/11 SDK）。
 
-### One-click build & test
+### 一键编译与测试
+
+在项目根目录直接运行：
 
 ```bat
 build.bat
 ```
 
-This configures CMake with MSVC + Ninja, compiles all targets, runs the CTest suite (`sniplite_tests`, `recall_test`, `win_hdr_test`), and copies the standalone executable to `dist\sniplite.exe`.
+脚本会自动定位 VS 2022 `vcvars64.bat`，用 MSVC + Ninja 编译全部目标并运行 CTest 单元测试（`sniplite_tests`、`recall_test`、`win_hdr_test`），最终单文件产物输出至 `dist\sniplite.exe`。
 
-### Manual CMake build
+### 手动 CMake 编译
 
 ```bat
 call "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat"
@@ -113,18 +115,18 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-You can also select an edition via `-DSNIP_EDITION=installer|portable_full|portable_standard|portable_extreme`:
+支持通过 `-DSNIP_EDITION=installer|portable_full|portable_standard|portable_extreme` 切换不同特性组合：
 
-| Edition | Recording | OCR | MCP | In-app Updates |
+| 版本 | 录屏 | 文字识别 | MCP | 应用内更新 |
 | --- | --- | --- | --- | --- |
-| `installer` (default) | Yes | On demand | Yes | Yes |
-| `portable_full` | Yes | Yes | Yes | No |
-| `portable_standard` | Yes | No | No | No |
-| `portable_extreme` | No | No | No | No |
+| `installer`（默认） | 有 | 按需下载 | 有 | 有 |
+| `portable_full` | 有 | 有 | 有 | 无 |
+| `portable_standard` | 有 | 无 | 无 | 无 |
+| `portable_extreme` | 无 | 无 | 无 | 无 |
 
-## License
+## 许可证
 
-sniplite is available under the [MIT License](LICENSE). The optional [offline OCR package](https://github.com/MrTangLuyao/sniplite-ocr) uses:
+sniplite 以 [MIT](LICENSE) 协议开源。[离线 OCR 资源](https://github.com/MrTangLuyao/sniplite-ocr) 使用以下组件：
 
-- [ONNX Runtime](https://github.com/microsoft/onnxruntime) (MIT) and the [VC++ runtime](https://learn.microsoft.com/cpp/windows/redistributing-visual-cpp-files).
-- [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) models (Apache 2.0) converted to ONNX by [RapidOCR](https://github.com/RapidAI/RapidOCR).
+- [ONNX Runtime](https://github.com/microsoft/onnxruntime)（MIT）及 [VC++ 运行库](https://learn.microsoft.com/cpp/windows/redistributing-visual-cpp-files)。
+- [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) 模型（Apache 2.0），由 [RapidOCR](https://github.com/RapidAI/RapidOCR) 转换为 ONNX 格式。
