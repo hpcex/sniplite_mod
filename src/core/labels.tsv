@@ -301,6 +301,7 @@ rec_aud_lost	Audio lost: %s   Now recording: %s	音源中断：%s　当前录音
 p_gestures	Navigation and mouse gestures	固定操作与鼠标手势	固定操作與滑鼠手勢	基本操作とマウス操作	탐색 및 마우스 조작	Navigation et gestes	Navigation und Mausgesten	Navegación y gestos
 sc_window	Select a whole window	选中整个窗口	選取整個視窗	ウィンドウ全体を選択	창 전체 선택	Sélectionner une fenêtre	Ganzes Fenster wählen	Seleccionar una ventana
 k_click	Click	单击	點一下	クリック	클릭	Clic	Klick	Clic
+k_dbl	Double-click	双击	點兩下	ダブルクリック	더블클릭	Double-clic	Doppelklick	Doble clic
 k_enter_dbl	Enter or double-click	Enter 或 双击	Enter 或 點兩下	Enter またはダブルクリック	Enter 또는 더블클릭	Enter ou double-clic	Enter oder Doppelklick	Enter o doble clic
 sc_toolbar_focus	Move toolbar focus	移动工具栏焦点	移動工具列焦點	ツールバーのフォーカスを移動	도구 모음 포커스 이동	Déplacer le focus de la barre	Fokus in der Werkzeugleiste	Mover foco en la barra
 sc_toolbar_activate	Activate focused button	执行焦点按钮	執行焦點按鈕	フォーカス中のボタンを実行	포커스에 있는 버튼 실행	Activer le bouton ciblé	Fokus aktivieren	Activar botón enfocado

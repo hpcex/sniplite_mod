@@ -649,7 +649,8 @@ pub const PrefsUi = struct {
                 self.add_heading(x0, &y, pane_w, scale, locale.tr(.p_gestures));
                 const gestures = [_]struct { i18n.StringId, []const u8 }{
                     .{ .sc_window, locale.tr(.k_click) },
-                    .{ .copy, if (cfg.auto_copy_on_double_click) locale.tr(.k_enter_dbl) else "Enter" },
+                    .{ .copy, "Enter" },
+                    .{ .page_pin, locale.tr(.k_dbl) },
                     .{ .sc_toolbar_focus, "Tab / Shift+Tab" },
                     .{ .sc_toolbar_activate, locale.tr(.k_enter_space) },
                     .{ .sc_cancel, "Esc" },

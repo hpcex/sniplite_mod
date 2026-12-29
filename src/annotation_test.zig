@@ -785,3 +785,49 @@ test "pin history shows the configured storage hint without a second checkbox" {
         }
     }
 }
+
+test "double-clicking inside the captured selection extracts a floating pin" {
+    const PinHost = struct {
+        pinned: usize = 0,
+        frame: types.Rect = .{},
+        size: types.Size = .{},
+
+        fn create(ctx: ?*anyopaque, _: i32, frame: types.Rect, _: [*]const u32, w: i32, h: i32, _: i32) callconv(.c) bool {
+            const self: *@This() = @ptrCast(@alignCast(ctx.?));
+            self.pinned += 1;
+            self.frame = frame;
+            self.size = .{ .width = w, .height = h };
+            return true;
+        }
+    };
+
+    const pixels = try std.testing.allocator.alloc(u32, 1200 * 900);
+    defer std.testing.allocator.free(pixels);
+    @memset(pixels, 0xff336699);
+
+    for ([_]bool{ false, true }) |on_shape| {
+        var host = PinHost{};
+        const plat = types.Platform{
+            .context = &host,
+            .pin_create = PinHost.create,
+            .text_measure = measure,
+        };
+        var cfg = config.Config{};
+        var s = editor(&cfg, if (on_shape) .rect else .none);
+        s.platform = &plat;
+        s.displays.displays[0].pixels_bgra = pixels.ptr;
+        s.displays.displays[0].stride_pixels = 1200;
+        defer s.deinit();
+
+        if (on_shape) {
+            drag(&s, 100, 100, 200, 150, 0);
+            s.active_tool = .none;
+        }
+        pointer(&s, .double_click, 150, 150, 0);
+        try equal(@as(usize, 1), host.pinned);
+        try expect(!s.is_active());
+        try equal(types.Rect{ .left = 20, .top = 20, .right = 1100, .bottom = 800 }, host.frame);
+        try equal(@as(i32, 1080), host.size.width);
+        try equal(@as(i32, 780), host.size.height);
+    }
+}

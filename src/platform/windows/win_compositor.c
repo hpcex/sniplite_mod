@@ -750,13 +750,20 @@ static LRESULT CALLBACK overlay_wnd_proc(HWND hwnd, UINT msg, WPARAM wparam, LPA
                     labs(pt.x - leave_point.x) <= GetSystemMetrics(SM_CXDOUBLECLK) &&
                     labs(pt.y - leave_point.y) <= GetSystemMetrics(SM_CYDOUBLECLK)) return 0;
             }
-            SetCapture(hwnd);
-            slot->dragging = true;
+            bool dbl = msg == WM_LBUTTONDBLCLK;
+            if (!dbl) {
+                SetCapture(hwnd);
+                slot->dragging = true;
+            }
             snip_pointer_event_t ev = {
-                disp_idx, msg == WM_LBUTTONDBLCLK ? SNIP_POINTER_DOUBLE_CLICK : SNIP_POINTER_DOWN, SNIP_BUTTON_LEFT,
+                disp_idx, dbl ? SNIP_POINTER_DOUBLE_CLICK : SNIP_POINTER_DOWN, SNIP_BUTTON_LEFT,
                 GET_X_LPARAM(lparam), GET_Y_LPARAM(lparam), 0.0f, pointer_modifiers()
             };
             snip_core_on_pointer(&ev);
+            if (dbl && snip_core_is_capturing() && slot->overlay_hwnd == hwnd && (GetKeyState(VK_LBUTTON) & 0x8000)) {
+                SetCapture(hwnd);
+                slot->dragging = true;
+            }
             refresh_cursor(hwnd, disp_idx);
             return 0;
         }

@@ -503,9 +503,9 @@ pub const ToolbarLayout = struct {
     action_ids: [9]PropActionId = @splat(.none),
     action_count: usize = 0,
     stroke: u8 = 0,
-    button: i32 = 30,
-    pad: i32 = 4,
-    sep: i32 = 9,
+    button: i32 = 32,
+    pad: i32 = 3,
+    sep: i32 = 7,
 
     const Run = struct {
         bar: *ToolbarLayout,
@@ -597,16 +597,16 @@ pub const ToolbarLayout = struct {
         const count: i32 = 14 + @as(i32, @intFromBool(Actions.visible(.action_long, state.pin_edit, state.show_ocr))) +
             @as(i32, @intFromBool(Actions.visible(.action_rec, state.pin_edit, state.show_ocr))) +
             2 * @as(i32, @intFromBool(Actions.visible(.action_ocr, state.pin_edit, state.show_ocr)));
-        const split = count * px(30, scale) + 2 * (px(9, scale) + px(4, scale)) > bounds.width();
-        var bs = @min(px(30, scale), 255);
+        const split = count * px(32, scale) + 2 * (px(7, scale) + px(3, scale)) > bounds.width();
+        var bs = @min(px(32, scale), 255);
         var tw: i32 = 0;
         var pw: i32 = 0;
         var th: i32 = 0;
         var ph: i32 = 0;
         while (true) : (bs -= 1) {
             b.button = bs;
-            b.pad = @max(1, px(4, float(bs) / 30));
-            b.sep = @max(1, px(9, float(bs) / 30));
+            b.pad = @max(1, px(3, float(bs) / 32));
+            b.sep = @max(1, px(7, float(bs) / 32));
             tw = 2 * b.pad + if (split) @max(8 * bs, (count - 8) * bs + b.sep) else count * bs + 2 * b.sep;
             pw = if (show_props) b.property_row(state, 0, 0) else 0;
             b.action_count = 0;
@@ -643,8 +643,8 @@ pub const ToolbarLayout = struct {
             tool_button(state.groups.shape), if (b.stroke < 3) .tool_line else .tool_arrow, tool_button(state.groups.brush),
             .tool_mosaic,                    .tool_text,                                    .tool_number,
             .tool_spot,                      .tool_lens,                                    .action_undo,
-            .action_redo,                    .action_long,                                  .action_rec,
-            .action_ocr,                     .action_ocr_copy,                              .action_pin,
+            .action_redo,                    .action_long,                                  .action_ocr,
+            .action_ocr_copy,                .action_pin,                                   .action_rec,
             .action_save,                    .action_close,                                 .action_ok,
         };
         var n: usize = 0;
@@ -821,7 +821,7 @@ pub fn render_toolbar(pixels: []u32, b: *const ToolbarLayout, active: ToolKind, 
             _ = button.paint(&s, r, pal.button_bg(.{ .hovered = id == hovered, .pressed = id == pressed, .selected = selected }));
         }
         const ink = if (id == .action_ok) pal.ok_green else pal.button_ink(disabled, selected);
-        const size = float(px(18, scale));
+        const size = float(b.button) * 0.75;
         if ((id == .tool_arrow or id == .tool_line) and b.stroke % 3 != 0) {
             stroke_icon(&s, r, size, b.stroke, ink);
         } else {
@@ -840,7 +840,7 @@ fn variant_preview(s: *const draw.Surface, r: Rect, state: PropBarState, index: 
     switch (tool) {
         .line => draw.draw_styled_line(s, x0, y, x1, y, pen, ink, 255, index % 3),
         .arrow => draw.draw_arrow(s, x0, y, x1, y, pen, ink, 255, index >= 6, index % 3),
-        else => icon(s, r, h * 0.64, button_icon(tool_button(tool)), ink),
+        else => icon(s, r, h * 0.75, button_icon(tool_button(tool)), ink),
     }
 }
 
@@ -957,7 +957,7 @@ pub fn slider_track(r: Rect, lens: bool) [2]i32 {
 fn style_icon(s: *const draw.Surface, r: Rect, id: PropActionId, shape: ToolKind, ink: u32, bg: u32) void {
     const cx = float(r.left + r.right) * 0.5;
     const cy = float(r.top + r.bottom) * 0.5;
-    const side = float(r.width()) * 0.56;
+    const side = float(r.width()) * 0.65;
     const rect = r.inflate(-@as(i32, @max(3, @divTrunc(r.width(), 4))));
     const radius = float(rect.width()) * 0.5;
     const width = @max(1.3, side * 0.13);
@@ -1057,7 +1057,7 @@ pub fn render_propbar(pixels: []u32, b: *const ToolbarLayout, state: PropBarStat
     const s = surface(pixels, b.prop_rect, pal);
     const palette = &cfg.palette;
     const scale = float(b.button) / 30;
-    const size = float(px(18, scale));
+    const size = float(b.button) * 0.75;
     const inset = px(2, scale);
     const button = Button{ .inset = inset };
     for (b.sep_rects[0..b.sep_count]) |r| draw.fill_rect(&s, r, pal.sep);
@@ -1272,8 +1272,8 @@ pub const LongBar = extern struct {
 
     pub fn layout(b: *LongBar, x: i32, y: i32, pixels: ?[*]u32, platform: *const types.Platform, dark: bool, lang: u32, ocr: bool, width: i32, height: i32) i32 {
         const scale = b.scale;
-        const side = px(30, scale);
-        const pad = px(4, scale);
+        const side = px(32, scale);
+        const pad = px(3, scale);
         const left = pad + px(240, scale);
         if (b.width == 0) {
             b.width = left + side * (if (@import("features").ocr and ocr) @as(i32, controls.len) else @as(i32, controls.len - 2)) + pad;
@@ -1297,7 +1297,7 @@ pub const LongBar = extern struct {
                 // Copy is highlighted by default, but hover replaces that highlight.
                 const hot = id == b.hover;
                 _ = face.paint(&s, r, pal.button_bg(.{ .hovered = hot, .pressed = id == b.down, .selected = glyph == .ok and !hot }));
-                icon(&s, r, 20 * scale, glyph, if (glyph == .ok) pal.ok_green else pal.ink);
+                icon(&s, r, 24 * scale, glyph, if (glyph == .ok) pal.ok_green else pal.ink);
             }
         }
         if (surf) |s| {

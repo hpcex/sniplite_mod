@@ -2357,9 +2357,13 @@ pub const OverlaySession = struct {
                     self.number_editor = .{ .original = a.number_value };
                     self.dirty_canvas = true;
                     self.dirty_toolbar = true;
-                } else if (a.has_text()) self.begin_typing(idx);
+                } else if (a.has_text()) {
+                    self.begin_typing(idx);
+                } else if (!self.is_editing_text() or self.empty_caption()) {
+                    self.finish_pin();
+                }
             },
-            .blank, .draw, .move => if (self.cfg.auto_copy_on_double_click and (!self.is_editing_text() or self.empty_caption())) self.confirm_image(),
+            .blank, .draw, .move => if (!self.is_editing_text() or self.empty_caption()) self.finish_pin(),
             else => {},
         }
     }
