@@ -26,7 +26,13 @@ int win_utf8(const wchar_t *text, char *dst, int capacity);
 
 /* The caller keeps the converted text for the duration of the Win32 call.
  * Neither shared translation buffers nor window-owned pointers are retained. */
+#ifdef __cplusplus
+extern "C" {
+#endif
 const char *snip_core_win_label(uint32_t lang, unsigned label_id);
+#ifdef __cplusplus
+}
+#endif
 typedef wchar_t win_label_t[160];
 const wchar_t *win_label(win_label_t dst, unsigned label_id);
 BOOL win_append_menu(HMENU menu, UINT flags, UINT_PTR id, unsigned label_id);

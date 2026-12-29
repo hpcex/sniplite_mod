@@ -1,9 +1,6 @@
 /* Adapted from sniplite, copyright (c) 2026 sniplite contributors (MIT). */
 #pragma once
 
-#ifndef COBJMACROS
-#define COBJMACROS
-#endif
 #include "win_platform.h"
 #include <math.h>
 #include <stdlib.h>
@@ -48,14 +45,14 @@ static inline HRESULT win_first_frame(IDXGIOutputDuplication *dup, UINT wait_ms,
     UINT remaining = wait_ms;
     for (;;) {
         *resource = NULL;
-        HRESULT hr = IDXGIOutputDuplication_AcquireNextFrame(dup, remaining, frame, resource);
+        HRESULT hr = dup->AcquireNextFrame(remaining, frame, resource);
         if (FAILED(hr) || frame->LastPresentTime.QuadPart)
             return hr;
         if (*resource) {
-            IDXGIResource_Release(*resource);
+            (*resource)->Release();
             *resource = NULL;
         }
-        hr = IDXGIOutputDuplication_ReleaseFrame(dup);
+        hr = dup->ReleaseFrame();
         if (frame->ProtectedContentMaskedOut)
             return E_ABORT;
         if (FAILED(hr))

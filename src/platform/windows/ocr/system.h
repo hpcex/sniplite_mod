@@ -79,12 +79,14 @@ static HRESULT rt_bitmap(const rt_api *api, const win_ocr_job_t *job, rt_object 
 static HRESULT system_recognize(win_ocr_job_t *job) {
     HMODULE lib = LoadLibraryExW(L"combase.dll", NULL, LOAD_LIBRARY_SEARCH_SYSTEM32);
     if (!lib) return E_NOTIMPL;
-    HRESULT (WINAPI *init)(int) = (void *)GetProcAddress(lib, "RoInitialize");
-    void (WINAPI *uninit)(void) = (void *)GetProcAddress(lib, "RoUninitialize");
-    rt_api api = { (void *)GetProcAddress(lib, "RoGetActivationFactory"),
-                   (void *)GetProcAddress(lib, "WindowsCreateString"),
-                   (void *)GetProcAddress(lib, "WindowsDeleteString"),
-                   (void *)GetProcAddress(lib, "WindowsGetStringRawBuffer") };
+    HRESULT (WINAPI *init)(int) = reinterpret_cast<HRESULT (WINAPI *)(int)>(GetProcAddress(lib, "RoInitialize"));
+    void (WINAPI *uninit)(void) = reinterpret_cast<void (WINAPI *)(void)>(GetProcAddress(lib, "RoUninitialize"));
+    rt_api api = {
+        reinterpret_cast<HRESULT (WINAPI *)(void *, const GUID *, rt_object **)>(GetProcAddress(lib, "RoGetActivationFactory")),
+        reinterpret_cast<HRESULT (WINAPI *)(const WCHAR *, UINT32, void **)>(GetProcAddress(lib, "WindowsCreateString")),
+        reinterpret_cast<HRESULT (WINAPI *)(void *)>(GetProcAddress(lib, "WindowsDeleteString")),
+        reinterpret_cast<const WCHAR *(WINAPI *)(void *, UINT32 *)>(GetProcAddress(lib, "WindowsGetStringRawBuffer"))
+    };
     if (!init || !uninit || !api.factory || !api.string || !api.drop || !api.chars || FAILED(init(1))) {
         FreeLibrary(lib);
         return E_NOTIMPL;
@@ -115,7 +117,7 @@ static HRESULT system_recognize(win_ocr_job_t *job) {
         const WCHAR *chars = api.chars(text, &n);
         int size = n ? WideCharToMultiByte(CP_UTF8, 0, chars, n, NULL, 0, NULL, NULL) : 0;
         if (!size) hr = S_FALSE;
-        else if (!(job->text = malloc((size_t)size + 1))) hr = E_OUTOFMEMORY;
+        else if (!(job->text = static_cast<char *>(malloc((size_t)size + 1)))) hr = E_OUTOFMEMORY;
         else {
             job->length = WideCharToMultiByte(CP_UTF8, 0, chars, n, job->text, size, NULL, NULL);
             job->text[job->length] = 0;

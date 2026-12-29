@@ -105,7 +105,7 @@ static recall_view recall_layout(recall_anchor *anchor, recall_rect old, recall_
     /* Automatic corrections for small pages must not accumulate. A manual
      * move establishes a new origin on the next page. */
     if (old.x != anchor->placed.x || old.y != anchor->placed.y)
-        anchor->origin = (snip_point_t){old.x, old.y};
+        anchor->origin = snip_point_t{old.x, old.y};
     int x = anchor->origin.x, y = anchor->origin.y;
     if (mx >= old.x && mx < old.x + old.w && my >= old.y && my < old.y + old.h) {
         if (mx < x) x = mx;
@@ -115,8 +115,8 @@ static recall_view recall_layout(recall_anchor *anchor, recall_rect old, recall_
     }
     if ((w > old.w || x != old.x) && work.w > 0 && x + w > work.x + work.w) x = work.x + work.w - w;
     if ((h > old.h || y != old.y) && work.h > 0 && y + h > work.y + work.h) y = work.y + work.h - h;
-    anchor->placed = (snip_point_t){x, y};
-    return (recall_view){{x, y, w, h}, zoom};
+    anchor->placed = snip_point_t{x, y};
+    return recall_view{{x, y, w, h}, zoom};
 }
 
 static unsigned recall_badge(recall_id serial, unsigned *count) {
@@ -241,7 +241,7 @@ static void recall_drain(void *unused) {
         void *pixels = data->pixels;
         void (*release)(void *) = discarded || file ? data->release : NULL;
         if (!discarded && file)
-            *data = (recall_data){.file = file, .size = data->size, .release = free};
+            *data = recall_data{.file = file, .size = data->size, .release = free};
         unlock_history();
         if (release) release(pixels);
         if (discarded) {
@@ -350,14 +350,14 @@ static void *recall_alloc(recall_info info) {
  * the renderer to history without a second allocation or full-frame copy. */
 static bool recall_source(recall_info info, void *pixels, void (*release)(void *), bool (*render)(void *, void *)) {
     if (!pixels || !recall_accept(info) || (render && info.text_units)) return false;
-    recall_data *data = malloc(sizeof(*data));
+    recall_data *data = static_cast<recall_data *>(malloc(sizeof(*data)));
     if (!data) return false;
-    *data = (recall_data){pixels, NULL, recall_size(info), release, render};
+    *data = recall_data{pixels, NULL, recall_size(info), release, render};
     recall_trim(data->size, recall_cost(info));
     if (recent_count == RECALL_COUNT) recall_drop(0);
     bool pin = info.view_w != 0;
     recall_id serial = (pin ? RECALL_CLOSED : 0) | ++recall_total[pin];
-    recent[recent_count++] = (recall_item){info, data, serial};
+    recent[recent_count++] = recall_item{info, data, serial};
     if (snip_core_history_mode() == 2) recall_enqueue(data);
     return true;
 }
@@ -418,7 +418,7 @@ static bool recall_frame(int w, int h) {
 #ifndef _WIN32
     info.white = 1; /* The EDR renderer normalizes reference white. */
 #endif
-    uint16_t *linear = recall_alloc(info);
+    uint16_t *linear = static_cast<uint16_t *>(recall_alloc(info));
     if (!linear) return false;
     if (!snip_core_render_hdr_pin(index, frame, NULL, linear)) {
         free(linear);

@@ -16,8 +16,11 @@ typedef struct {
 static void rec_hdr_init(RecHdr *t)
 {
     for (unsigned i = 0; i < 65536; ++i) {
-        union { uint16_t bits; _Float16 f; } v = {(uint16_t)i};
-        t->linear[i] = (i & 0x7fff) < 0x7c00 ? (float)v.f : 0;
+        unsigned s = (i >> 15) & 1u, e = (i >> 10) & 0x1fu, m = i & 0x3ffu;
+        float val = 0.0f;
+        if (e == 0) val = ldexpf((float)m, -24);
+        else if (e < 31) val = ldexpf((float)(m | 0x400u), (int)e - 25);
+        t->linear[i] = e < 31 ? (s ? -val : val) : 0.0f;
     }
     for (unsigned i = 0; i < 256; ++i) {
         double x = i / 255.0;
@@ -96,7 +99,7 @@ static void CALLBACK rec_hdr_rows(PTP_CALLBACK_INSTANCE instance, void *context,
 {
     (void)instance;
     (void)work;
-    RecHdr *t = context;
+    RecHdr *t = static_cast<RecHdr *>(context);
     int y, w = t->width;
     while ((y = InterlockedExchangeAdd(&t->next_row, 32)) < t->height) {
         rec_p010(t, t->src + y * t->dy, t->dx, t->dy, t->dst + (size_t)y * w,

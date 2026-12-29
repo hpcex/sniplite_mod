@@ -16,19 +16,23 @@ typedef struct {
 } notice_style;
 
 static inline notice_style notice_copy(bool ok) {
-    return (notice_style){false, ok ? 1500 : 3000};
+    notice_style s = {false, ok ? 1500u : 3000u};
+    return s;
 }
 
 static inline notice_style notice_save(bool path) {
-    return (notice_style){true, path ? 2000 : 4000};
+    notice_style s = {true, path ? 2000u : 4000u};
+    return s;
 }
 
 static inline notice_style notice_record(bool audio_warning) {
-    return (notice_style){true, audio_warning ? 6500 : 3000};
+    notice_style s = {true, audio_warning ? 6500u : 3000u};
+    return s;
 }
 
 static inline notice_style notice_mcp(void) {
-    return (notice_style){true, 2200};
+    notice_style s = {true, 2200u};
+    return s;
 }
 
 typedef struct {
@@ -50,5 +54,6 @@ static inline notice_box notice_layout(snip_rect_t work, snip_point_t pt, int dp
     if (y > work.bottom - h) y = work.bottom - h;
     if (x < work.left) x = work.left;
     if (y < work.top) y = work.top;
-    return (notice_box){x, y, w, h, pad, pad / 2 + title.height + gap};
+    notice_box b = {x, y, w, h, pad, pad / 2 + title.height + gap};
+    return b;
 }

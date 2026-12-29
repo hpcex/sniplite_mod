@@ -3,7 +3,7 @@
 #include <winhttp.h>
 #include <wincred.h>
 
-static WCHAR *credential_name(unsigned field) {
+static const WCHAR *credential_name(unsigned field) {
     if (field == SNIP_FIELD_SPACE) return L"sniplite/ocr.space";
     if (field == SNIP_FIELD_VISION) return L"sniplite/vision.googleapis.com";
     return NULL;
@@ -17,22 +17,22 @@ static bool api_key_valid(const WCHAR *key, size_t length) {
 }
 
 bool win_ocr_key_store(unsigned field, const WCHAR *value) {
-    WCHAR *name = credential_name(field);
+    const WCHAR *name = credential_name(field);
     if (!name) return false;
     if (!value) return CredDeleteW(name, CRED_TYPE_GENERIC, 0) || GetLastError() == ERROR_NOT_FOUND;
     DWORD n = (DWORD)lstrlenW(value);
     if (!api_key_valid(value, n)) return false;
     CREDENTIALW item = {
-        .Type = CRED_TYPE_GENERIC, .TargetName = name,
+        .Type = CRED_TYPE_GENERIC, .TargetName = const_cast<LPWSTR>(name),
         .CredentialBlobSize = n * sizeof(WCHAR), .CredentialBlob = (BYTE *)value,
-        .Persist = CRED_PERSIST_LOCAL_MACHINE, .UserName = L"sniplite"
+        .Persist = CRED_PERSIST_LOCAL_MACHINE, .UserName = const_cast<LPWSTR>(L"sniplite")
     };
     return CredWriteW(&item, 0) != FALSE;
 }
 
 static bool ocr_authorize(WCHAR *out, size_t capacity, bool space) {
     CREDENTIALW *item = NULL;
-    WCHAR *name = credential_name(space ? SNIP_FIELD_SPACE : SNIP_FIELD_VISION);
+    const WCHAR *name = credential_name(space ? SNIP_FIELD_SPACE : SNIP_FIELD_VISION);
     if (!CredReadW(name, CRED_TYPE_GENERIC, 0, &item)) return false;
     size_t n = item->CredentialBlobSize / sizeof(WCHAR);
     bool ok = n < capacity && api_key_valid((WCHAR *)item->CredentialBlob, n);
@@ -66,14 +66,14 @@ static HRESULT online_recognize(win_ocr_job_t *job) {
         if (!ocr_authorize(headers + used, ARRAYSIZE(headers) - used, space)) return E_ACCESSDENIED;
     }
     DWORD bytes = min(16u << 20, 65536u + (UINT32)job->width * job->height * 5);
-    BYTE *png = malloc(bytes);
+    BYTE *png = static_cast<BYTE *>(malloc(bytes));
     if (!png || !win_ocr_png(job->pixels, job->width, job->height, png, &bytes)) {
         free(png);
         SecureZeroMemory(headers, sizeof(headers));
         return E_FAIL;
     }
     size_t cap = (bytes + 2) / 3 * 4 + 512;
-    BYTE *body = malloc(cap);
+    BYTE *body = static_cast<BYTE *>(malloc(cap));
     size_t length = body ? snip_ocr_payload(model, job->options.language, job->options.accurate, png, bytes, body, cap) : 0;
     free(png);
     if (!length) {
@@ -98,11 +98,11 @@ static HRESULT online_recognize(win_ocr_job_t *job) {
     HRESULT hr = E_FAIL;
     if (ok) {
         const DWORD limit = 4u << 20;
-        BYTE *json = malloc(limit);
+        BYTE *json = static_cast<BYTE *>(malloc(limit));
         DWORD n = 0, got = 0;
         while (json && n < limit && WinHttpReadData(req, json + n, limit - n, &got)) {
             if (!got) {
-                job->text = malloc((size_t)n + 1);
+                job->text = static_cast<char *>(malloc((size_t)n + 1));
                 if (!job->text) break;
                 job->length = snip_ocr_reply(model, json, n, job->text, n);
                 job->text[job->length] = 0;

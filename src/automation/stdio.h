@@ -10,17 +10,24 @@ typedef struct {
     char json[65536];
 } mcp_result_t;
 
+#ifdef __cplusplus
+extern "C" {
+#endif
 extern size_t snip_mcp_config(const char *, char *, size_t);
 extern bool snip_mcp_line(const char *, size_t, int);
+bool snip_mcp_exchange(int argc, const char *const *args, const char *agent, bool snapshot, mcp_result_t *out);
 
 bool snip_mcp_write(const char *text, size_t n) {
     return fwrite(text, 1, n, stdout) == n;
 }
+#ifdef __cplusplus
+}
+#endif
 
 static int mcp_serve(const char *exe, int mode) {
     if (mode) return snip_mcp_line(exe, strlen(exe), mode) && !fflush(stdout) ? 0 : 1;
     const size_t limit = 65536;
-    char *line = malloc(limit + 1);
+    char *line = (char *)malloc(limit + 1);
     if (!line) return 1;
     int code = 0;
     while (fgets(line, (int)limit + 1, stdin)) {
@@ -49,7 +56,7 @@ static bool mcp_png(mcp_result_t *out, FILE *f) {
         long size = ftell(f);
         if (size > 32 * 1024 * 1024) message = "Image too large. Supply out or a smaller rect.";
         else if (size > 8 && !fseek(f, 0, SEEK_SET)) {
-            out->image = malloc((size_t)size);
+            out->image = (unsigned char *)malloc((size_t)size);
             if (out->image && fread(out->image, 1, size, f) == (size_t)size &&
                 !memcmp(out->image,"\x89PNG\r\n\x1a\n",8)) out->size = (size_t)size;
         }

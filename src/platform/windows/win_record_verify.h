@@ -150,9 +150,7 @@ static bool rec_hvcc(const BYTE *p, unsigned bytes, bool *pq)
 
 static DWORD rec_be32(const BYTE *p)
 {
-    DWORD v;
-    memcpy(&v, p, 4);
-    return __builtin_bswap32(v);
+    return ((DWORD)p[0] << 24) | ((DWORD)p[1] << 16) | ((DWORD)p[2] << 8) | (DWORD)p[3];
 }
 
 static bool rec_hdr_stsd(const BYTE *p, DWORD bytes)
@@ -188,9 +186,9 @@ static bool rec_hdr_boxes(HANDLE f, LONGLONG pos, LONGLONG end, const char *path
         if (!SetFilePointerEx(f, off, NULL, FILE_BEGIN) || !ReadFile(f, head, 8, &n, NULL) || n != 8) return false;
         LONGLONG size = rec_be32(head), header = 8;
         if (size == 1) {
-            uint64_t wide;
-            if (!ReadFile(f, &wide, 8, &n, NULL) || n != 8) return false;
-            size = (LONGLONG)__builtin_bswap64(wide);
+            BYTE wide[8];
+            if (!ReadFile(f, wide, 8, &n, NULL) || n != 8) return false;
+            size = (LONGLONG)(((uint64_t)rec_be32(wide) << 32) | rec_be32(wide + 4));
             header = 16;
         }
         if (size < header || size > end - pos) return false;
@@ -199,7 +197,7 @@ static bool rec_hdr_boxes(HANDLE f, LONGLONG pos, LONGLONG end, const char *path
                 if (rec_hdr_boxes(f, pos + header, pos + size, path + 4)) return true;
             } else if (size - header <= 65536) {
                 DWORD bytes = (DWORD)(size - header);
-                BYTE *data = mem_alloc(bytes);
+                BYTE *data = static_cast<BYTE *>(mem_alloc(bytes));
                 bool ok = data && ReadFile(f, data, bytes, &n, NULL) && n == bytes && rec_hdr_stsd(data, bytes);
                 mem_free(data);
                 return ok;
