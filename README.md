@@ -1,21 +1,16 @@
 <div align="center">
 
-<img src="pics/icon.png" width="96" alt="sniplite icon">
+<img src="pics/icon.png" width="96" alt="sniplite mod icon">
 
-# sniplite
+# sniplite mod
 
-**A lightweight, fast tool for screenshots and pinning**
+**A lightweight, fast pure C++20 Windows tool for screenshots and pinning**
 
-[![English](https://img.shields.io/badge/English-1677e5?style=flat-square)](README.md) [![简体中文](https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-eaeef2?style=flat-square)](docs/README.zh-CN.md) [![繁體中文](https://img.shields.io/badge/%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87-eaeef2?style=flat-square)](docs/README.zh-TW.md) [![日本語](https://img.shields.io/badge/%E6%97%A5%E6%9C%AC%E8%AA%9E-eaeef2?style=flat-square)](docs/README.ja.md) [![한국어](https://img.shields.io/badge/%ED%95%9C%EA%B5%AD%EC%96%B4-eaeef2?style=flat-square)](docs/README.ko.md) [![Français](https://img.shields.io/badge/Fran%C3%A7ais-eaeef2?style=flat-square)](docs/README.fr.md) [![Deutsch](https://img.shields.io/badge/Deutsch-eaeef2?style=flat-square)](docs/README.de.md) [![Español](https://img.shields.io/badge/Espa%C3%B1ol-eaeef2?style=flat-square)](docs/README.es.md)
+[![English](https://img.shields.io/badge/English-0ea5a4?style=flat-square)](README.md) [![简体中文](https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-eaeef2?style=flat-square)](docs/README.zh-CN.md)
 
-[![version](https://img.shields.io/github/v/release/MrTangLuyao/sniplite?label=version&style=flat-square&color=1677e5)](https://github.com/MrTangLuyao/sniplite/releases) [![system](https://img.shields.io/badge/system-Windows%20%2F%20macOS-3b82f6?style=flat-square)](#download) [![license](https://img.shields.io/badge/license-MIT-3b82f6?style=flat-square)](LICENSE)
+[![C++20](https://img.shields.io/badge/C%2B%2B-20-0ea5a4?style=flat-square)](#build) [![Compiler](https://img.shields.io/badge/compiler-MSVC%202022-2563eb?style=flat-square)](#build) [![System](https://img.shields.io/badge/system-Windows%2010%20%2F%2011%20x64-2563eb?style=flat-square)](#build) [![License](https://img.shields.io/badge/license-MIT-3b82f6?style=flat-square)](LICENSE)
 
-<a href="https://trendshift.io/repositories/360581" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/360581/weekly?language=Assembly" alt="Trendshift, Assembly repository of the week" width="250" height="55"></a>
-<a href="https://trendshift.io/repositories/360581" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/360581/daily?language=Assembly" alt="Trendshift, Assembly repository of the day" width="250" height="55"></a>
-
-[**Download**](#download) | [Default shortcuts](#default-shortcuts) | [Changelog](changelog.md)
-
-<a href="pics/sniplite-2.0.webp"><img src="pics/sniplite-2.0.webp" width="100%" alt="What’s new in sniplite 2.0"></a>
+[What's Different in This Mod](#whats-different-in-this-mod) | [Default Shortcuts](#default-shortcuts) | [Build (MSVC)](#build) | [Changelog](changelog.md)
 
 <img src="pics/demo-edit.png" alt="Select an area and draw circles, arrows, text and numbers right on it" width="66%">
 <br>
@@ -27,62 +22,51 @@
 
 </div>
 
+## What's Different in This Mod
+
+This fork ports `sniplite` 2.0 (Windows edition) to **100% pure C++20** built with **MSVC + CMake + Ninja**, with several workflow improvements:
+
+- **Pure C++20 & MSVC Build** — The entire core and Win32/DXGI/DirectComposition/WGC/Media Foundation backend are pure C++20 (`src/cpp/` + `src/platform/windows/`), using runtime-dispatched AVX2/SSE2 intrinsics and static CRT (`/MT`) for a single zero-dependency `sniplite.exe`. No Zig or MinGW required.
+- **Double-Click Selection to Pin** — After capturing a region, double-click the left mouse button anywhere on the captured image (outside text/number annotations) to immediately extract it as a floating, draggable, always-on-top pin window.
+- **Larger Compact Toolbar Icons** — Enlarged toolbar icons (`24` DIP icons inside compact `32` DIP buttons with tightened padding) for clearer visibility and easier clicking, with the screen-recording button moved right before Save.
+- **Distinct Identity** — Custom app icon and `sniplite 2.0 mod` label in Preferences > About to clearly distinguish it from upstream builds.
+
 ## Features
 
-- **Fast** Low-level optimizations for each platform keep screen capture fast.
-- **Lightweight** The `portable_extreme` download is under 500 KiB and needs no extra runtime.
-- **Capture** Select a region, window or control, capture across displays or scroll through a long page.
-- **Annotate** Add arrows, text or mosaics and edit them later.
-- **Pin** Keep images or text on top, scroll to zoom and press `Space` to edit.
-- **Pick colors** Click any pixel to copy its HEX or RGB value.
-- **OCR** Read text and tables from images offline.
-- **Record** Record a region as MP4 or GIF, or as WMV on Windows.
-- **MCP** Capture and annotate images with 15 built-in MCP tools.
-- **Command line** Use scripts to take screenshots, read text or record video.
-- **Languages** Choose from eight languages or follow the system setting.
+- **Fast** — Native DXGI / DirectComposition / WGC capture and runtime AVX2/SSE2 pixel pipelines.
+- **Zero Dependencies** — Single static-CRT Windows x64 executable (`dist/sniplite.exe`).
+- **Capture** — Select a region, window, or UI control; capture across displays or stitch scrolling long screenshots; full HDR (scRGB / PQ RGB16 PNG) support.
+- **Annotate** — 12 editable annotation tools (rectangle, ellipse, star, line, arrow, pen, highlighter, mosaic, text, numbered callouts, spotlight, magnifier) with full undo/redo.
+- **Pin** — Double-click selection (or `Ctrl+T` / `F3`) to pin screenshots or clipboard text on top; drag anywhere, scroll to zoom, `Ctrl+Wheel` for opacity, `Space` to edit, double-click or `Esc` to close.
+- **Pick Colors** — Click any pixel to copy its HEX or RGB value (`Tab` toggles format).
+- **OCR** — Offline PP-OCR / Windows OCR / online OCR with automatic table column preservation.
+- **Record** — Record any region to MP4 (H.264 / 10-bit HEVC HDR), GIF, or WMV with optional system/microphone audio.
+- **MCP & CLI** — Built-in 15-tool MCP server and CLI automation.
+- **8 Languages** — English, Simplified/Traditional Chinese, Japanese, Korean, French, German, and Spanish.
 
 > [!IMPORTANT]
-> Many of sniplite’s interactions were inspired by Snipaste. Thanks to its developer for making screen capture feel so natural.
+> Based on [sniplite](https://github.com/MrTangLuyao/sniplite) (inspired by Snipaste). Thanks to the original authors and contributors.
 
-## Download
+## Default Shortcuts
 
-Windows 10 2004+ / 11 (x64)　|　macOS 14+ (Apple silicon / Intel)
+| Action | Shortcut |
+| --- | --- |
+| Start a capture | `F1` |
+| Save the display under the pointer | `Shift+F1` |
+| Pin an image or text from the clipboard | `F3` |
+| Hide or show all pins | `Shift+F3` |
+| Select an area for OCR | `F4` |
+| Recognize text and copy it | `Shift+F4` |
+| Select a recording area or stop recording (global) | `Ctrl+Shift+R` |
+| Pin the captured selection (floating draggable patch) | `Double-click` or `Ctrl+T` |
+| Copy the selection | `Enter` or `Ctrl+C` |
+| Save the selection | `Ctrl+S` |
+| Start a scrolling capture | `Ctrl+L` |
+| Record the selection | `Ctrl+Shift+R` |
+| Edit a pinned image | `Space` |
+| Cancel / Close pin | `Esc` (or double-click pin) |
 
-Update the installed edition in the app or download a new portable copy from [Releases](https://github.com/MrTangLuyao/sniplite/releases/latest).
-
-| Edition | Recording | OCR | MCP | In-app updates |
-| --- | --- | --- | --- | --- |
-| Installer | Yes | PP-OCR on demand | Yes | Yes |
-| Portable `portable_full` | Yes | PP-OCRv6 Tiny included | Yes | No |
-| Portable `portable_standard` | Yes | No | No | No |
-| Portable `portable_extreme` | No | No | No | No |
-
-If you use sniplite 1.7.0 or 1.7.1 on Windows, run the installer once in the original folder.
-
-On Mac, drag sniplite to Applications, open it and allow Screen Recording.
-
-Online OCR sends images to the selected service, as explained in the [OCR guide](docs/ocr.md).
-
-## Default shortcuts
-
-| Action | Windows | macOS |
-| --- | --- | --- |
-| Start a capture | `F1` | `F1` |
-| Save the display under the pointer | `Shift+F1` | `Shift+F1` |
-| Pin an image or text from the clipboard | `F3` | `F3` |
-| Hide or show all pins | `Shift+F3` | `Shift+F3` |
-| Select an area for OCR | `F4` | `F4` |
-| Recognize text and copy it | `Shift+F4` | `Shift+F4` |
-| Select a recording area or stop recording (global) | `Ctrl+Shift+R` | `Ctrl+Shift+R` |
-| Copy the selection | `Enter` | `Return` |
-| Save the selection | `Ctrl+S` | `Cmd+S` |
-| Pin the selection | `Ctrl+T` | `Cmd+T` |
-| Start a scrolling capture | `Ctrl+L` | `Cmd+L` |
-| Record the selection | `Ctrl+Shift+R` | `Cmd+Shift+R` |
-| Edit a pinned image | `Space` | `Space` |
-| Cancel | `Esc` | `Esc` |
-
-Open **Preferences > Hotkeys** from the Windows system tray or the Mac menu bar to customize shortcuts. On some Mac keyboards, hold `Fn` to use the function keys.
+Open **Preferences > Hotkeys** from the Windows system tray to customize shortcuts.
 
 <img src="pics/ui/en.png" alt="sniplite preferences" width="66%">
 
@@ -90,35 +74,57 @@ Open **Preferences > Hotkeys** from the Windows system tray or the Mac menu bar 
 
 At the start of a capture, press `R` to restore the last selection or `PgUp` to open history.
 
-Hover over a pin and use `PgUp` and `PgDn` to browse, then press `Esc` to return to the original.
+Hover over a pin and use `PgUp` / `PgDn` (or `Alt+↑` / `Alt+↓`) to browse history, then press `Esc` to return to the original.
 
-You can also hold `Alt` (`Option` on Mac) and press `↑` or `↓`.
-
-## Command line and MCP
+## Command Line and MCP
 
 | Command | Action |
 | --- | --- |
+| `sniplite status` | Show resident instance status and active hotkeys |
 | `sniplite capture` | Start a capture |
 | `sniplite pin` | Pin the clipboard contents |
 | `sniplite pick` | Open the color picker |
 | `sniplite ocr` | Select an area for OCR |
 | `sniplite record select` | Select a recording area |
 | `sniplite mcp config` | Print the MCP configuration |
-| `sniplite ocr image.png --json` | Read text from an image and return JSON |
 | `sniplite capture --full --out shot.png` | Save a full-screen capture |
 | `sniplite capture --rect 0,0,800,600 --pin` | Capture and pin a region |
 
-Run `sniplite help` for all commands or see the [automation guide](docs/automation.md) for examples.
+Run `sniplite help` for all commands or see the [automation guide](docs/automation.md).
 
 ## Build
 
-Install Zig 0.17.1 and run `zig build` in the project root to get the executable in `zig-out/bin`.
+Requires **Windows 10/11 (x64)** with **Visual Studio 2022 Build Tools** (MSVC C++20, CMake, Ninja, Windows 10/11 SDK).
 
-Use `zig build test` for tests and `zig build package` for packaging. The [build guide](docs/architecture.md#building) lists the tools you need.
+### One-click build & test
+
+```bat
+build.bat
+```
+
+This configures CMake with MSVC + Ninja, compiles all targets, runs the CTest suite (`sniplite_tests`, `recall_test`, `win_hdr_test`), and copies the standalone executable to `dist\sniplite.exe`.
+
+### Manual CMake build
+
+```bat
+call "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat"
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+You can also select an edition via `-DSNIP_EDITION=installer|portable_full|portable_standard|portable_extreme`:
+
+| Edition | Recording | OCR | MCP | In-app Updates |
+| --- | --- | --- | --- | --- |
+| `installer` (default) | Yes | On demand | Yes | Yes |
+| `portable_full` | Yes | Yes | Yes | No |
+| `portable_standard` | Yes | No | No | No |
+| `portable_extreme` | No | No | No | No |
 
 ## License
 
-sniplite is available under the [MIT License](LICENSE). The optional [offline OCR package](https://github.com/MrTangLuyao/sniplite-ocr) uses the following components.
+sniplite is available under the [MIT License](LICENSE). The optional [offline OCR package](https://github.com/MrTangLuyao/sniplite-ocr) uses:
 
-- [ONNX Runtime](https://github.com/microsoft/onnxruntime) (MIT) and, on Windows, the [VC++ runtime](https://learn.microsoft.com/cpp/windows/redistributing-visual-cpp-files).
+- [ONNX Runtime](https://github.com/microsoft/onnxruntime) (MIT) and the [VC++ runtime](https://learn.microsoft.com/cpp/windows/redistributing-visual-cpp-files).
 - [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) models (Apache 2.0) converted to ONNX by [RapidOCR](https://github.com/RapidAI/RapidOCR).
