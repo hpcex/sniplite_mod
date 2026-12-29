@@ -61,7 +61,7 @@ add_executable(gen_labels tools/gen_labels.cpp)
 target_compile_options(gen_labels PRIVATE /utf-8 /EHsc /O2)
 
 set(GEN_LABEL_ARGS
-    "${CMAKE_CURRENT_SOURCE_DIR}/src/core/labels.tsv"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/cpp/core/labels.tsv"
     "${CMAKE_CURRENT_SOURCE_DIR}/src/platform/windows/labels.tsv"
     "${GEN_DIR}/win_labels.h"
     "${GEN_DIR}/labels_data.hpp"
@@ -88,7 +88,7 @@ add_custom_command(
     COMMAND gen_labels ${GEN_LABEL_ARGS}
     DEPENDS
         gen_labels
-        "${CMAKE_CURRENT_SOURCE_DIR}/src/core/labels.tsv"
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/cpp/core/labels.tsv"
         "${CMAKE_CURRENT_SOURCE_DIR}/src/platform/windows/labels.tsv"
     COMMENT "Generating multi-language label catalog"
 )

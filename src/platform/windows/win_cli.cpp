@@ -692,7 +692,7 @@ bool win_cli_finished(win_context_t *win) {
 }
 
 #if SNIP_HAS_MCP
-#include "../../automation/stdio.h"
+#include "../../cpp/automation/stdio.h"
 #include <objbase.h>
 #include <io.h>
 #include <fcntl.h>

@@ -14,5 +14,7 @@ call "%VSDIR%\VC\Auxiliary\Build\vcvars64.bat" >nul
 cmake -S "%~dp0." -B "%~dp0build" -G Ninja -DCMAKE_BUILD_TYPE=Release %* || exit /b 1
 cmake --build "%~dp0build" || exit /b 1
 ctest --test-dir "%~dp0build" --output-on-failure || exit /b 1
+if not exist "%~dp0dist" mkdir "%~dp0dist"
+copy /Y "%~dp0build\sniplite.exe" "%~dp0dist\sniplite.exe" >nul || exit /b 1
 echo.
-echo [OK] Built "%~dp0build\sniplite.exe"
+echo [OK] Built "%~dp0dist\sniplite.exe"

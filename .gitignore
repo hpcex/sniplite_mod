@@ -1,12 +1,8 @@
-zig-out/
-.zig-cache/
 build/
-*.app/
-*.dmg
-*.zip
+dist/
 *.exe
-*.o
 *.obj
+*.lib
 *.pdb
-.DS_Store
 *.ini
+.DS_Store
